@@ -6,7 +6,7 @@
 <title>코딩 게임 3종 안내 — Compute It · Silent Teacher · Little Dot Adventure</title>
 <style>
 /* ═══════════ 공통 디자인 (game/game2-guide.html과 동일) ═══════════ */
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&family=DM+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,6 +21,7 @@
     --ci: #f97316; --ci-bg: #fff7ed; --ci-border: #fed7aa;
     --st: #0ea5e9; --st-bg: #f0f9ff; --st-border: #bae6fd;
     --ld: #16a34a; --ld-bg: #f0fdf4; --ld-border: #bbf7d0;
+    --code-font: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
   }
 
   html { scroll-behavior: smooth; }
@@ -68,20 +69,34 @@
   .compare-table tr:last-child td { border-bottom: none; }
   .compare-table td:first-child { font-weight: 700; color: var(--text); }
   .compare-table th.lv, .compare-table td.lv { text-align: center; white-space: nowrap; }
-  .compare-table td.lv { font-family: 'DM Mono', monospace; color: var(--text); }
+  .compare-table td.lv { font-family: var(--code-font); color: var(--text); }
   .compare-table td.no { color: var(--red); font-weight: 700; }
 
-  code { font-family: 'DM Mono', monospace; font-size: 14px; background: var(--surface2); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--primary); white-space: nowrap; }
+  code { font-family: var(--code-font); font-size: 14px; background: var(--surface2); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--primary); white-space: nowrap; }
   .compare-table td:first-child code { color: #1d4ed8; }
 
   /* 키 모양 */
-  .kbd { display: inline-block; min-width: 1.9em; padding: 0 7px; border: 1.5px solid var(--border2); border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.6; text-align: center; color: var(--text); white-space: nowrap; }
+  .kbd { display: inline-block; min-width: 1.9em; padding: 0 7px; border: 1.5px solid var(--border2); border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: var(--code-font); font-size: 14px; line-height: 1.6; text-align: center; color: var(--text); white-space: nowrap; }
 
   /* 게임 화면의 색 동그라미 */
   .dotc { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.14em; margin: 0 2px; position: relative; }
   .dotc.o { background: #f29100; } .dotc.g { background: #6bd77a; }
   .dotc.lg { background: #a0c86a; } .dotc.lr { background: #e83878; } .dotc.b { background: #29cbd3; }
   .dotc.x::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; color: #1d4ed8; font-size: .85em; font-weight: 900; line-height: 1; }
+
+
+  /* 자주 나오는 함수 카드 */
+  .fn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 12px 0 16px; }
+  .fn-card { border: 1.5px solid var(--border); border-left-width: 4px; border-radius: 12px; background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .ci .fn-card { border-left-color: var(--ci); } .st .fn-card { border-left-color: var(--st); } .ld .fn-card { border-left-color: var(--ld); }
+  .fn-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .fn-name { font-family: var(--code-font); font-weight: 700; font-size: 17px; color: var(--text); line-height: 1.5; }
+  .fn-lv { font-size: 12.5px; font-weight: 700; color: var(--text3); white-space: nowrap; }
+  .fn-ex { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; overflow-x: auto; }
+  .fn-ex pre { font-family: var(--code-font); font-weight: 700; font-size: 16px; color: var(--text); line-height: 1.75; white-space: pre; }
+  .fn-ex .k { color: #7c3aed; } .fn-ex .f { color: #1d4ed8; } .fn-ex .n { color: #c2410c; } .fn-ex .s { color: #15803d; }
+  .fn-res { font-size: 15px; color: var(--text2); line-height: 1.65; }
+  .fn-res b { color: var(--text); }
 
   /* 목록 */
   ul.dots { list-style: none; margin: 6px 0 12px; }
@@ -135,7 +150,7 @@
   .go-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; margin: 2px 0 6px; }
   .ci .go-btn { background: var(--ci); } .st .go-btn { background: var(--st); } .ld .go-btn { background: var(--ld); }
   .go-btn:hover { filter: brightness(.95); }
-  .go-url { display: block; font-family: 'DM Mono', monospace; font-size: 13.5px; color: var(--text2); margin-bottom: 10px; word-break: break-all; }
+  .go-url { display: block; font-family: var(--code-font); font-size: 13.5px; color: var(--text2); margin-bottom: 10px; word-break: break-all; }
 
   /* Little Dot 한 턴 흐름 */
   .turn { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1.35fr; align-items: center; gap: 6px; margin: 12px 0 16px; }
@@ -164,6 +179,7 @@
     .part, .game-tabs { scroll-margin-top: 68px; }
   }
   @media (max-width: 760px) {
+    .fn-grid { grid-template-columns: 1fr; }
     .turn { grid-template-columns: 1fr; }
     .turn .ar { transform: rotate(90deg); }
   }
@@ -295,18 +311,55 @@
         <div class="part" id="ci-3">
           <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
           <div class="sec-title">3. 자주 나오는 함수</div>
-          <table class="compare-table">
-            <thead><tr><th>화면 표기</th><th>뜻</th><th class="lv">처음 나오는 단계</th></tr></thead>
-            <tbody>
-              <tr><td><code>right()</code> <code>left()</code><br><code>up()</code> <code>down()</code></td><td>오른쪽 · 왼쪽 · 위 · 아래로 한 칸 이동</td><td class="lv">0~1</td></tr>
-              <tr><td><code>for i in range(3) :</code></td><td>아래에 들여 쓴 줄을 3번 반복</td><td class="lv">3</td></tr>
-              <tr><td><code>if <span class="dotc o"></span> :</code></td><td>흰 점이 그 색 칸 위에 있을 때 실행</td><td class="lv">10</td></tr>
-              <tr><td><code>elif <span class="dotc g"></span> :</code><br><code>else :</code></td><td>앞의 조건이 아닐 때 실행</td><td class="lv">20</td></tr>
-              <tr><td><code>while <span class="dotc g"></span> :</code></td><td>흰 점이 그 색 칸 위에 있는 동안 반복</td><td class="lv">28</td></tr>
-              <tr><td><code>if not <span class="dotc o"></span> :</code></td><td>흰 점이 그 색 칸 위가 아닐 때 실행</td><td class="lv">34</td></tr>
-              <tr><td><code>def 이름 () :</code><br><code>이름()</code></td><td>동작 묶음 만들기와 부르기. 이름이 불릴 때만 실행</td><td class="lv">46</td></tr>
-            </tbody>
-          </table>
+          <div class="fn-grid">
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">right() left() up() down()</span><span class="fn-lv">0~1단계</span></div>
+              <div class="fn-ex"><pre><span class="f">right</span>()
+<span class="f">up</span>()</pre></div>
+              <div class="fn-res">→ <b>오른쪽으로 1칸, 위로 1칸 이동</b></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">for i in range(3) :</span><span class="fn-lv">3단계</span></div>
+              <div class="fn-ex"><pre><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">3</span>) :
+    <span class="f">right</span>()</pre></div>
+              <div class="fn-res">→ <b>오른쪽으로 3칸 이동</b>. 들여 쓴 줄을 3번 반복</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">if <span class="dotc o"></span> :</span><span class="fn-lv">10단계</span></div>
+              <div class="fn-ex"><pre><span class="k">if</span> <span class="dotc o"></span> :
+    <span class="f">up</span>()</pre></div>
+              <div class="fn-res">→ <b>흰 점이 주황 칸 위면 위로 1칸</b>, 아니면 이동 없음</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">else : / elif <span class="dotc g"></span> :</span><span class="fn-lv">20단계</span></div>
+              <div class="fn-ex"><pre><span class="k">if</span> <span class="dotc o"></span> :
+    <span class="f">up</span>()
+<span class="k">else</span> :
+    <span class="f">right</span>()</pre></div>
+              <div class="fn-res">→ <b>주황 칸 위면 위로 1칸, 아니면 오른쪽으로 1칸</b>. <code>elif</code>는 앞 조건이 아닐 때 다른 색 칸인지 한 번 더 확인</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">while <span class="dotc g"></span> :</span><span class="fn-lv">28단계</span></div>
+              <div class="fn-ex"><pre><span class="k">while</span> <span class="dotc g"></span> :
+    <span class="f">right</span>()</pre></div>
+              <div class="fn-res">→ <b>초록 칸 위에 있는 동안 오른쪽으로 계속 이동</b>. 초록이 아닌 칸에서 멈춤</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">if not <span class="dotc o"></span> :</span><span class="fn-lv">34단계</span></div>
+              <div class="fn-ex"><pre><span class="k">if not</span> <span class="dotc o"></span> :
+    <span class="f">down</span>()</pre></div>
+              <div class="fn-res">→ <b>주황 칸 위가 아니면 아래로 1칸</b></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">def 이름 () :</span><span class="fn-lv">46단계</span></div>
+              <div class="fn-ex"><pre><span class="k">def</span> <span class="f">jump</span> () :
+    <span class="f">up</span>()
+    <span class="f">up</span>()
+
+<span class="f">jump</span>()</pre></div>
+              <div class="fn-res">→ <b>jump()를 부르면 위로 2칸 이동</b>. def만 있고 부르지 않으면 이동 없음</div>
+            </div>
+          </div>
           <ul class="dots">
             <li>단계 번호: 게임 단계 목록의 번호(0부터)</li>
             <li>색 조건은 글자가 아닌 색 동그라미로 표시. 흰 점이 현재 서 있는 칸의 색 기준</li>
@@ -385,22 +438,76 @@
           <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
           <div class="sec-title">3. 자주 나오는 코드</div>
           <p class="desc">게임에 나오는 순서대로 정리</p>
-          <table class="compare-table">
-            <thead><tr><th>코드</th><th>뜻</th></tr></thead>
-            <tbody>
-              <tr><td><code>5 + 6</code> <code>3 * 2</code></td><td>계산. <code>*</code>는 곱하기</td></tr>
-              <tr><td><code>a = 4</code></td><td>a에 4를 넣음</td></tr>
-              <tr><td><code>a = '4'</code></td><td>따옴표로 감싸면 글자. 글자끼리 <code>+</code> 하면 이어 붙음</td></tr>
-              <tr><td><code>a = 4</code><br><code>a = 6</code></td><td>같은 이름에 다시 넣으면 마지막 값만 남음</td></tr>
-              <tr><td><code>def hello (a, b):</code><br><code>return a + b</code></td><td>함수 만들기. <code>return</code> 뒤의 값이 함수의 결과</td></tr>
-              <tr><td><code>hello(1, 2)</code></td><td>함수 부르기. 괄호 안의 값이 순서대로 a, b에 들어감. 함수 이름은 주로 <code>hello</code>, <code>hi</code></td></tr>
-              <tr><td><code>len(a)</code></td><td>길이. 글자면 글자 수</td></tr>
-              <tr><td><code>a[0]</code></td><td>리스트의 첫 번째 값. 순서는 0부터</td></tr>
-              <tr><td><code>==</code> <code>!=</code></td><td>같은지 · 다른지 비교. 결과는 <code>True</code> 또는 <code>False</code></td></tr>
-              <tr><td><code>=</code> 와 <code>==</code></td><td><code>=</code>는 값 넣기, <code>==</code>는 같은지 비교</td></tr>
-              <tr><td><code>if</code> <code>elif</code> <code>else</code></td><td>조건에 맞는 줄만 실행</td></tr>
-            </tbody>
-          </table>
+          <div class="fn-grid">
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">계산</span></div>
+              <div class="fn-ex"><pre><span class="n">5</span> + <span class="n">6</span>
+<span class="n">3</span> * <span class="n">2</span></pre></div>
+              <div class="fn-res">→ <b>11, 6</b>. <code>*</code>는 곱하기</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">변수에 값 넣기</span></div>
+              <div class="fn-ex"><pre>a = <span class="n">4</span>
+a + <span class="n">1</span></pre></div>
+              <div class="fn-res">→ <b>5</b>. a에 4를 넣음</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">글자</span></div>
+              <div class="fn-ex"><pre>a = <span class="s">'4'</span>
+b = <span class="s">'3'</span>
+a + b</pre></div>
+              <div class="fn-res">→ <b>'43'</b>. 따옴표로 감싸면 글자, 글자끼리 <code>+</code>는 이어 붙이기</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">값 다시 넣기</span></div>
+              <div class="fn-ex"><pre>a = <span class="n">4</span>
+a = <span class="n">6</span>
+a + <span class="n">1</span></pre></div>
+              <div class="fn-res">→ <b>7</b>. 마지막에 넣은 값만 남음</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">함수</span></div>
+              <div class="fn-ex"><pre><span class="k">def</span> <span class="f">hello</span> (a, b):
+    <span class="k">return</span> a + b
+
+<span class="f">hello</span>(<span class="n">1</span>, <span class="n">2</span>)</pre></div>
+              <div class="fn-res">→ <b>3</b>. 1은 a, 2는 b로 들어감. <code>return</code> 뒤의 값이 결과. 함수 이름은 주로 <code>hello</code>, <code>hi</code></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">길이</span></div>
+              <div class="fn-ex"><pre>a = <span class="s">'abc'</span>
+<span class="f">len</span>(a)</pre></div>
+              <div class="fn-res">→ <b>3</b>. 글자 수</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">리스트 위치</span></div>
+              <div class="fn-ex"><pre>a = [<span class="s">'j'</span>, <span class="n">9</span>, <span class="s">'m'</span>]
+a[<span class="n">0</span>]</pre></div>
+              <div class="fn-res">→ <b>'j'</b>. 순서는 0부터</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">같은지 · 다른지</span></div>
+              <div class="fn-ex"><pre><span class="n">22</span> == <span class="n">9</span>
+<span class="n">3</span> != <span class="n">5</span></pre></div>
+              <div class="fn-res">→ <b>False, True</b></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">= 와 ==</span></div>
+              <div class="fn-ex"><pre>a = <span class="n">3</span>
+a == <span class="n">3</span></pre></div>
+              <div class="fn-res">→ <b>True</b>. <code>=</code>는 값 넣기, <code>==</code>는 같은지 비교</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">조건</span></div>
+              <div class="fn-ex"><pre><span class="k">if</span> <span class="n">6</span> &lt; <span class="n">10</span>:
+    a = <span class="n">4</span>
+<span class="k">else</span>:
+    a = <span class="n">1</span>
+
+a + <span class="n">2</span></pre></div>
+              <div class="fn-res">→ <b>6</b>. 6 &lt; 10이 참이라 a = 4 실행</div>
+            </div>
+          </div>
           <p class="desc">마지막 부분: 함수 안에 조건이 있는 문제, 함수 결과를 다른 함수에 넣는 문제</p>
         </div>
 
@@ -476,17 +583,49 @@
         <div class="part" id="ld-3">
           <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
           <div class="sec-title">3. 자주 나오는 함수</div>
-          <table class="compare-table">
-            <thead><tr><th>화면 표기</th><th>뜻</th><th class="lv">처음 나오는 단계</th></tr></thead>
-            <tbody>
-              <tr><td><code>right()</code> <code>left()</code><br><code>up()</code> <code>down()</code></td><td>오른쪽 · 왼쪽 · 위 · 아래로 한 칸 이동</td><td class="lv">처음부터</td></tr>
-              <tr><td><code>repeat (3) { }</code></td><td><code>{ }</code> 안을 3번 반복. Compute It의 <code>for i in range(3) :</code>와 같은 뜻</td><td class="lv">7</td></tr>
-              <tr><td><code>while <span class="dotc lg"></span> { }</code></td><td>흰 점이 초록 칸 위에 있는 동안 반복</td><td class="lv">9</td></tr>
-              <tr><td><code>again()</code></td><td>바로 전에 이동한 방향으로 한 칸 더 이동</td><td class="lv">12</td></tr>
-              <tr><td><code>while <span class="dotc lr x"></span> { }</code></td><td>빨간 칸에 닿을 때까지 반복. 동그라미 위 ✕는 '아닐 때'</td><td class="lv">16</td></tr>
-              <tr><td><code>if <span class="dotc b"></span> { }</code></td><td>흰 점이 파란 칸 위에 있을 때만 실행</td><td class="lv">21</td></tr>
-            </tbody>
-          </table>
+          <div class="fn-grid">
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">right() left() up() down()</span><span class="fn-lv">처음부터</span></div>
+              <div class="fn-ex"><pre><span class="f">right</span>()
+<span class="f">up</span>()</pre></div>
+              <div class="fn-res">→ <b>오른쪽으로 1칸, 위로 1칸 이동</b></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">repeat (3) { }</span><span class="fn-lv">7단계</span></div>
+              <div class="fn-ex"><pre><span class="k">repeat</span> (<span class="n">3</span>) {
+    <span class="f">right</span>()
+}</pre></div>
+              <div class="fn-res">→ <b>오른쪽으로 3칸 이동</b>. Compute It의 <code>for i in range(3) :</code>와 같은 뜻</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">while <span class="dotc lg"></span> { }</span><span class="fn-lv">9단계</span></div>
+              <div class="fn-ex"><pre><span class="k">while</span> <span class="dotc lg"></span> {
+    <span class="f">right</span>()
+}</pre></div>
+              <div class="fn-res">→ <b>초록 칸 위에 있는 동안 오른쪽으로 계속 이동</b></div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">again()</span><span class="fn-lv">12단계</span></div>
+              <div class="fn-ex"><pre><span class="f">right</span>()
+<span class="f">again</span>()</pre></div>
+              <div class="fn-res">→ <b>오른쪽으로 2칸 이동</b>. again()은 바로 전 방향으로 1칸 더</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">while <span class="dotc lr x"></span> { }</span><span class="fn-lv">16단계</span></div>
+              <div class="fn-ex"><pre><span class="k">while</span> <span class="dotc lr x"></span> {
+    <span class="f">right</span>()
+}
+<span class="f">up</span>()</pre></div>
+              <div class="fn-res">→ <b>빨간 칸에 닿을 때까지 오른쪽으로 이동, 닿으면 위로 1칸</b>. 동그라미 위 ✕는 '아닐 때'</div>
+            </div>
+            <div class="fn-card">
+              <div class="fn-head"><span class="fn-name">if <span class="dotc b"></span> { }</span><span class="fn-lv">21단계</span></div>
+              <div class="fn-ex"><pre><span class="k">if</span> <span class="dotc b"></span> {
+    <span class="f">right</span>()
+}</pre></div>
+              <div class="fn-res">→ <b>파란 칸 위면 오른쪽으로 1칸</b>, 아니면 이동 없음</div>
+            </div>
+          </div>
           <ul class="dots">
             <li>단계 번호: 게임 단계 목록의 번호(0부터)</li>
             <li>색 조건은 색 동그라미로 표시. 흰 점이 현재 서 있는 칸의 색 기준</li>
