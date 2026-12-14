@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코딩 게임 3종 안내 — Compute It · Silent Teacher · Little Dot Adventure</title>
+<style>
+/* ═══════════ 공통 디자인 (game/game2-guide.html과 동일) ═══════════ */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f9fc; --surface: #ffffff; --surface2: #f0f4ff;
+    --border: #e2e8f0; --border2: #cbd5e1; --text: #1a202c; --text2: #4a5568; --text3: #94a3b8;
+    --primary: #3b82f6; --primary-bg: #eff6ff; --primary-border: #bfdbfe;
+    --green: #059669; --green-bg: #ecfdf5; --green-border: #a7f3d0;
+    --orange: #d97706; --orange-bg: #fffbeb; --orange-border: #fde68a;
+    --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+    --teal: #0d9488; --teal-bg: #f0fdfa; --teal-border: #99f6e4;
+    --ci: #f97316; --ci-bg: #fff7ed; --ci-border: #fed7aa;
+    --st: #0ea5e9; --st-bg: #f0f9ff; --st-border: #bae6fd;
+    --ld: #16a34a; --ld-bg: #f0fdf4; --ld-border: #bbf7d0;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); font-family: 'Noto Sans KR', sans-serif; color: var(--text); line-height: 1.75; font-size: 16px; word-break: keep-all; overflow-wrap: break-word; }
+  html, body { overflow-x: hidden; }
+  .wrapper { display: flex; min-height: 100vh; }
+
+  /* 사이드바 */
+  .sidebar { width: 280px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 0; }
+  .sidebar-logo { padding: 0 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .sidebar-logo .book-title { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: .04em; margin-bottom: 4px; }
+  .sidebar-logo .book-sub { font-size: 12px; color: var(--text3); }
+  .nav-section-title { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: .08em; padding: 6px 20px; }
+  .nav-item { display: block; padding: 7px 20px 7px 28px; font-size: 13.5px; color: var(--text2); text-decoration: none; border-left: 2px solid transparent; transition: all .15s; }
+  .nav-item:hover { color: var(--primary); background: var(--primary-bg); }
+  .nav-item.game-link { font-weight: 700; color: var(--text); margin-top: 6px; }
+  .nav-item.game-link.active { color: var(--teal); border-left-color: var(--teal); background: var(--teal-bg); }
+  .nav-item.nav-sub { padding: 4px 20px 4px 44px; font-size: 13px; }
+
+  .main { flex: 1; min-width: 0; }
+  .content { max-width: 900px; margin: 0 auto; padding: 52px 48px 100px; }
+
+  /* 페이지 머리 */
+  .header { padding-bottom: 28px; margin-bottom: 36px; border-bottom: 2px solid var(--border); }
+  .header-label { display: inline-flex; align-items: center; background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); font-size: 12px; font-weight: 700; letter-spacing: .1em; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+  .header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--text); }
+  .header p { font-size: 17px; color: var(--text2); line-height: 1.75; }
+
+  .sec-title { font-size: 22px; font-weight: 900; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+  .sub-title { font-size: 17px; font-weight: 900; color: var(--text); margin: 22px 0 8px; }
+  .part { margin-bottom: 48px; scroll-margin-top: 24px; }
+  p.desc { font-size: 16px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+  strong { color: var(--text); }
+
+  /* 안내 상자 */
+  .note { background: var(--orange-bg); border: 1px solid var(--orange-border); border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 15px; color: var(--text2); margin: 12px 0; }
+  .note strong { color: var(--orange); }
+  .warn { background: var(--red-bg); border: 1px solid var(--red-border); border-left: 3px solid var(--red); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 15px; color: var(--text2); margin: 12px 0; }
+  .warn strong { color: var(--red); }
+
+  /* 표 */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0 14px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); background: var(--surface); }
+  .compare-table th { background: var(--surface2); padding: 10px 14px; font-weight: 700; text-align: left; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
+  .compare-table td { padding: 10px 14px; border-bottom: 1px dashed var(--border); color: var(--text2); vertical-align: top; line-height: 1.65; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { font-weight: 700; color: var(--text); }
+  .compare-table th.lv, .compare-table td.lv { text-align: center; white-space: nowrap; }
+  .compare-table td.lv { font-family: 'DM Mono', monospace; color: var(--text); }
+  .compare-table td.no { color: var(--red); font-weight: 700; }
+
+  code { font-family: 'DM Mono', monospace; font-size: 14px; background: var(--surface2); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--primary); white-space: nowrap; }
+  .compare-table td:first-child code { color: #1d4ed8; }
+
+  /* 키 모양 */
+  .kbd { display: inline-block; min-width: 1.9em; padding: 0 7px; border: 1.5px solid var(--border2); border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.6; text-align: center; color: var(--text); white-space: nowrap; }
+
+  /* 게임 화면의 색 동그라미 */
+  .dotc { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.14em; margin: 0 2px; position: relative; }
+  .dotc.o { background: #f29100; } .dotc.g { background: #6bd77a; }
+  .dotc.lg { background: #a0c86a; } .dotc.lr { background: #e83878; } .dotc.b { background: #29cbd3; }
+  .dotc.x::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; color: #1d4ed8; font-size: .85em; font-weight: 900; line-height: 1; }
+
+  /* 목록 */
+  ul.dots { list-style: none; margin: 6px 0 12px; }
+  ul.dots > li { position: relative; padding: 4px 0 4px 20px; color: var(--text2); }
+  ul.dots > li::before { content: ''; position: absolute; left: 4px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--text3); }
+  .note ul.dots, .warn ul.dots { margin: 4px 0 0; }
+  ol.steps { counter-reset: s; list-style: none; margin: 10px 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 3px 0 8px 42px; color: var(--text2); }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .ci ol.steps > li::before { background: var(--ci); }
+  .st ol.steps > li::before { background: var(--st); }
+  .ld ol.steps > li::before { background: var(--ld); }
+
+  /* 게임 탭 */
+  .game-tabs { display: flex; margin-bottom: 32px; border: 2px solid var(--text); border-radius: 14px; overflow: hidden; scroll-margin-top: 16px; }
+  .game-tab { flex: 1; padding: 16px 12px; text-align: center; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; background: var(--surface2); color: var(--text3); border: none; transition: all .2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .game-tab:not(:last-child) { border-right: 2px solid var(--text); }
+  .game-tab .tab-icon { font-size: 26px; }
+  .game-tab .tab-sub  { font-size: 12.5px; font-weight: 400; }
+  .game-tab.active.ci { background: var(--ci-bg); color: var(--ci); }
+  .game-tab.active.st { background: var(--st-bg); color: var(--st); }
+  .game-tab.active.ld { background: var(--ld-bg); color: var(--ld); }
+  .game-tab:not(.active):hover { background: var(--border); color: var(--text); }
+  .game-panel { display: none; }
+  .game-panel.show { display: block; }
+
+  .game-banner { border-radius: 14px; padding: 22px 26px; margin-bottom: 32px; display: flex; align-items: center; gap: 22px; }
+  .game-banner.ci { background: var(--ci-bg); border: 2px solid var(--ci-border); }
+  .game-banner.st { background: var(--st-bg); border: 2px solid var(--st-border); }
+  .game-banner.ld { background: var(--ld-bg); border: 2px solid var(--ld-border); }
+  .banner-icon  { font-size: 46px; flex-shrink: 0; }
+  .banner-title { font-size: 23px; font-weight: 900; margin-bottom: 4px; }
+  .ci .banner-title { color: var(--ci); } .st .banner-title { color: var(--st); } .ld .banner-title { color: var(--ld); }
+  .banner-desc  { font-size: 15.5px; color: var(--text2); line-height: 1.7; }
+  .banner-chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .banner-chip  { font-size: 12.5px; font-weight: 700; padding: 3px 12px; border-radius: 20px; background: white; }
+  .ci .banner-chip { color: var(--ci); border: 1.5px solid var(--ci-border); }
+  .st .banner-chip { color: var(--st); border: 1.5px solid var(--st-border); }
+  .ld .banner-chip { color: var(--ld); border: 1.5px solid var(--ld-border); }
+
+  /* 지금 위치 (단계 바) */
+  .stepbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin: 0 0 14px; }
+  .stepbar small { font-size: 12.5px; font-weight: 700; color: var(--text3); margin-right: 6px; }
+  .stepbar .tag { font-size: 13px; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: #f1f3f6; color: var(--text3); white-space: nowrap; }
+  .stepbar .sep { color: var(--border2); font-size: 12px; }
+  .ci .stepbar .tag.on { background: var(--ci); color: #fff; }
+  .st .stepbar .tag.on { background: var(--st); color: #fff; }
+  .ld .stepbar .tag.on { background: var(--ld); color: #fff; }
+
+  /* 접속 버튼 */
+  .go-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; margin: 2px 0 6px; }
+  .ci .go-btn { background: var(--ci); } .st .go-btn { background: var(--st); } .ld .go-btn { background: var(--ld); }
+  .go-btn:hover { filter: brightness(.95); }
+  .go-url { display: block; font-family: 'DM Mono', monospace; font-size: 13.5px; color: var(--text2); margin-bottom: 10px; word-break: break-all; }
+
+  /* Little Dot 한 턴 흐름 */
+  .turn { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1.35fr; align-items: center; gap: 6px; margin: 12px 0 16px; }
+  .turn .tb { border: 1.5px solid var(--ld-border); background: var(--ld-bg); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: var(--text2); line-height: 1.6; }
+  .turn .tb b { display: block; color: var(--ld); font-size: 15px; }
+  .turn .ar { text-align: center; color: var(--text3); font-size: 20px; }
+  .turn .outs { display: flex; flex-direction: column; gap: 8px; }
+  .turn .out { border: 1.5px solid var(--border); background: var(--surface); border-radius: 10px; padding: 8px 12px; font-size: 14px; color: var(--text2); line-height: 1.55; }
+  .turn .out.ok { border-color: var(--green-border); background: var(--green-bg); }
+  .turn .out.ok b { color: var(--green); }
+  .turn .out.bad { border-color: var(--red-border); background: var(--red-bg); }
+  .turn .out.bad b { color: var(--red); }
+
+  /* 반응형 */
+  .menu-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 200; width: 44px; height: 44px; border-radius: 12px; background: var(--text); color: #fff; border: none; font-size: 20px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); align-items: center; justify-content: center; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,.5); }
+  .sidebar-backdrop.show { display: block; }
+
+  @media (max-width: 1024px) {
+    .menu-toggle { display: flex; }
+    .sidebar { position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; width: 82%; max-width: 320px; transform: translateX(-100%); transition: transform .28s ease; box-shadow: 4px 0 24px rgba(0,0,0,.18); }
+    .sidebar.open { transform: translateX(0); }
+    .main { width: 100%; }
+    .content { padding: 64px 24px 80px; max-width: 100%; }
+    .header h1 { font-size: 26px; }
+    .part, .game-tabs { scroll-margin-top: 68px; }
+  }
+  @media (max-width: 760px) {
+    .turn { grid-template-columns: 1fr; }
+    .turn .ar { transform: rotate(90deg); }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; }
+    .content { padding: 60px 15px 70px; }
+    .header h1 { font-size: 22px; }
+    .header p { font-size: 15px; }
+    .sec-title { font-size: 19px; }
+    .game-tab { padding: 12px 6px; font-size: 13.5px; }
+    .game-tab .tab-sub { font-size: 11.5px; }
+    .game-banner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
+    .compare-table { display: block; overflow-x: auto; font-size: 14px; }
+    .compare-table th { white-space: normal; }
+    .compare-table td { min-width: 120px; }
+    .compare-table td.lv { min-width: 64px; }
+  }
+</style>
+</head>
+<body>
+<button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="메뉴 열기">☰</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+<div class="wrapper">
+
+  <nav class="sidebar" aria-label="이 페이지 목차">
+    <div class="sidebar-logo">
+      <div class="book-title">🍀 GGHS 실습 가이드</div>
+      <div class="book-sub">GGHS 미디어정보리터러시 · 활동 가이드</div>
+    </div>
+    <div class="nav-section-title">이 페이지</div>
+
+    <a href="#games" data-game="ci" class="nav-item game-link active">1 · Compute It</a>
+    <a href="#ci-1" data-game="ci" class="nav-item nav-sub">접속</a>
+    <a href="#ci-2" data-game="ci" class="nav-item nav-sub">조작법</a>
+    <a href="#ci-3" data-game="ci" class="nav-item nav-sub">자주 나오는 함수</a>
+    <a href="#ci-4" data-game="ci" class="nav-item nav-sub">규칙</a>
+
+    <a href="#games" data-game="st" class="nav-item game-link">2 · Silent Teacher</a>
+    <a href="#st-1" data-game="st" class="nav-item nav-sub">접속</a>
+    <a href="#st-2" data-game="st" class="nav-item nav-sub">조작법</a>
+    <a href="#st-3" data-game="st" class="nav-item nav-sub">자주 나오는 코드</a>
+    <a href="#st-4" data-game="st" class="nav-item nav-sub">규칙</a>
+
+    <a href="#games" data-game="ld" class="nav-item game-link">3 · Little Dot Adventure</a>
+    <a href="#ld-1" data-game="ld" class="nav-item nav-sub">접속</a>
+    <a href="#ld-2" data-game="ld" class="nav-item nav-sub">조작법</a>
+    <a href="#ld-3" data-game="ld" class="nav-item nav-sub">자주 나오는 함수</a>
+    <a href="#ld-4" data-game="ld" class="nav-item nav-sub">카드 덱 규칙</a>
+  </nav>
+
+  <main class="main">
+    <div class="content">
+
+      <div class="header">
+        <div class="header-label">코딩 게임 안내</div>
+        <h1>코딩 게임 3종 — 하는 방법</h1>
+        <p>Compute It, Silent Teacher, Little Dot Adventure의 접속, 조작법, 자주 나오는 함수, 규칙 정리</p>
+      </div>
+
+      <div class="game-tabs" id="games" role="tablist">
+        <button class="game-tab active ci" role="tab" aria-selected="true" onclick="switchGame('ci')">
+          <div class="tab-icon">💻</div>
+          <div>1 · Compute It</div>
+          <div class="tab-sub">코드대로 점 이동</div>
+        </button>
+        <button class="game-tab st" role="tab" aria-selected="false" onclick="switchGame('st')">
+          <div class="tab-icon">🤐</div>
+          <div>2 · Silent Teacher</div>
+          <div class="tab-sub">코드 결과값 고르기</div>
+        </button>
+        <button class="game-tab ld" role="tab" aria-selected="false" onclick="switchGame('ld')">
+          <div class="tab-icon">🃏</div>
+          <div>3 · Little Dot Adventure</div>
+          <div class="tab-sub">카드 골라 점 이동</div>
+        </button>
+      </div>
+
+
+      <!-- ════════════════════════════════ -->
+      <!--   1. Compute It                   -->
+      <!-- ════════════════════════════════ -->
+      <div class="game-panel show ci" id="panel-ci" role="tabpanel">
+
+        <div class="game-banner ci">
+          <div class="banner-icon">💻</div>
+          <div>
+            <div class="banner-title">Compute It</div>
+            <div class="banner-desc">화면의 코드를 위에서부터 한 줄씩 읽고, 코드대로 흰 점을 직접 이동하는 게임</div>
+            <div class="banner-chips">
+              <span class="banner-chip">파이썬판</span>
+              <span class="banner-chip">60단계 (0~59)</span>
+              <span class="banner-chip">방향키 · 화면 밀기</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="part" id="ci-1">
+          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">1. 접속</div>
+          <a class="go-btn" href="https://compute-it.toxicode.fr/?codeLang=python" target="_blank" rel="noopener">Compute It 파이썬판 열기</a>
+          <span class="go-url">compute-it.toxicode.fr/?codeLang=python</span>
+          <ol class="steps">
+            <li>위 버튼으로 게임 열기</li>
+            <li>화면 가운데 ▶ 모양 그림을 눌러 0단계 시작</li>
+          </ol>
+          <p class="desc"><strong>화면</strong>: 왼쪽 동그라미 판(흰 점이 든 동그라미가 현재 위치), 오른쪽 코드, 왼쪽 위 점 네 개 버튼(단계 목록)</p>
+        </div>
+
+        <div class="part" id="ci-2">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">2. 조작법</div>
+          <table class="compare-table">
+            <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
+            <tbody>
+              <tr><td>시작</td><td>▶ 모양 그림 클릭</td><td>▶ 모양 그림 터치</td></tr>
+              <tr><td>한 칸 이동</td><td>방향키 <span class="kbd">←</span> <span class="kbd">↑</span> <span class="kbd">→</span> <span class="kbd">↓</span></td><td>가려는 방향으로 화면 밀기</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><strong>태블릿으로 밀 때</strong>
+            <ul class="dots">
+              <li>한 번 밀 때 한 칸만 이동. 다음 칸은 손가락을 뗀 뒤 다시 밀기</li>
+              <li>가로·세로 중 더 많이 민 쪽으로 이동. 비스듬히 밀면 다른 방향으로 갈 수 있음</li>
+              <li>너무 짧게 밀면 이동 안 됨</li>
+              <li>0단계 안내 그림이 키보드 그림이어도 밀기 가능</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="part" id="ci-3">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">3. 자주 나오는 함수</div>
+          <table class="compare-table">
+            <thead><tr><th>화면 표기</th><th>뜻</th><th class="lv">처음 나오는 단계</th></tr></thead>
+            <tbody>
+              <tr><td><code>right()</code> <code>left()</code><br><code>up()</code> <code>down()</code></td><td>오른쪽 · 왼쪽 · 위 · 아래로 한 칸 이동</td><td class="lv">0~1</td></tr>
+              <tr><td><code>for i in range(3) :</code></td><td>아래에 들여 쓴 줄을 3번 반복</td><td class="lv">3</td></tr>
+              <tr><td><code>if <span class="dotc o"></span> :</code></td><td>흰 점이 그 색 칸 위에 있을 때 실행</td><td class="lv">10</td></tr>
+              <tr><td><code>elif <span class="dotc g"></span> :</code><br><code>else :</code></td><td>앞의 조건이 아닐 때 실행</td><td class="lv">20</td></tr>
+              <tr><td><code>while <span class="dotc g"></span> :</code></td><td>흰 점이 그 색 칸 위에 있는 동안 반복</td><td class="lv">28</td></tr>
+              <tr><td><code>if not <span class="dotc o"></span> :</code></td><td>흰 점이 그 색 칸 위가 아닐 때 실행</td><td class="lv">34</td></tr>
+              <tr><td><code>def 이름 () :</code><br><code>이름()</code></td><td>동작 묶음 만들기와 부르기. 이름이 불릴 때만 실행</td><td class="lv">46</td></tr>
+            </tbody>
+          </table>
+          <ul class="dots">
+            <li>단계 번호: 게임 단계 목록의 번호(0부터)</li>
+            <li>색 조건은 글자가 아닌 색 동그라미로 표시. 흰 점이 현재 서 있는 칸의 색 기준</li>
+            <li>함수 이름은 단계마다 다름 (<code>jump</code> <code>run</code> <code>ping</code> <code>pong</code> <code>dance</code> 등)</li>
+            <li>54~55단계: 함수가 자기 자신을 다시 부르는 단계 / 57~59단계: 앞 내용 종합</li>
+          </ul>
+        </div>
+
+        <div class="part" id="ci-4">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag on">4 규칙</span></div>
+          <div class="sec-title">4. 규칙</div>
+          <table class="compare-table">
+            <thead><tr><th>상황</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>코드대로 이동</td><td>점이 한 칸씩 이동</td></tr>
+              <tr><td>한 번이라도 다르게 이동</td><td>화면이 흐려지고 점이 그 단계 처음 자리로 돌아감</td></tr>
+              <tr><td>코드를 끝까지 따라감</td><td>다음 단계 열림</td></tr>
+              <tr><td>판 끝으로 나감</td><td>일부 단계에서 반대편으로 들어옴</td></tr>
+            </tbody>
+          </table>
+          <div class="sub-title">막혔을 때</div>
+          <ul class="dots">
+            <li>코드 첫 줄부터 다시 따라가기</li>
+            <li>반복은 몇 번째인지, 조건은 흰 점이 무슨 색 칸 위인지 확인</li>
+          </ul>
+        </div>
+
+      </div>
+
+
+      <!-- ════════════════════════════════ -->
+      <!--   2. Silent Teacher               -->
+      <!-- ════════════════════════════════ -->
+      <div class="game-panel st" id="panel-st" role="tabpanel">
+
+        <div class="game-banner st">
+          <div class="banner-icon">🤐</div>
+          <div>
+            <div class="banner-title">Silent Teacher</div>
+            <div class="banner-desc">설명 없이 나오는 코드를 읽고 결과값을 골라 규칙을 알아내는 게임</div>
+            <div class="banner-chips">
+              <span class="banner-chip">파이썬판</span>
+              <span class="banner-chip">답 버튼 고르기</span>
+              <span class="banner-chip">노트북 · 태블릿 동일</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="part" id="st-1">
+          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">1. 접속</div>
+          <a class="go-btn" href="https://silentteacher.toxicode.fr/hour_of_code.html?theme=basic_python" target="_blank" rel="noopener">Silent Teacher 파이썬판 열기</a>
+          <span class="go-url">silentteacher.toxicode.fr/hour_of_code.html?theme=basic_python</span>
+          <ol class="steps">
+            <li>위 버튼으로 게임 열기</li>
+            <li>첫 화면에 시작 버튼 없음. 화면 가운데 캐릭터 그림을 눌러 시작</li>
+          </ol>
+          <p class="desc"><strong>화면</strong>: 위쪽 코드, 아래쪽 빨간 답 버튼, 노란 ?!? 버튼(정답 보기). 새 문제는 앞 문제 아래에 쌓임</p>
+        </div>
+
+        <div class="part" id="st-2">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">2. 조작법</div>
+          <table class="compare-table">
+            <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
+            <tbody>
+              <tr><td>시작</td><td>캐릭터 그림 클릭</td><td>캐릭터 그림 터치</td></tr>
+              <tr><td>답 고르기</td><td>답 버튼 클릭</td><td>답 버튼 터치</td></tr>
+              <tr><td>정답 보기</td><td>?!? 버튼 클릭</td><td>?!? 버튼 터치</td></tr>
+            </tbody>
+          </table>
+          <p class="desc">모든 조작이 버튼 누르기라 노트북과 태블릿 차이 없음</p>
+        </div>
+
+        <div class="part" id="st-3">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
+          <div class="sec-title">3. 자주 나오는 코드</div>
+          <p class="desc">게임에 나오는 순서대로 정리</p>
+          <table class="compare-table">
+            <thead><tr><th>코드</th><th>뜻</th></tr></thead>
+            <tbody>
+              <tr><td><code>5 + 6</code> <code>3 * 2</code></td><td>계산. <code>*</code>는 곱하기</td></tr>
+              <tr><td><code>a = 4</code></td><td>a에 4를 넣음</td></tr>
+              <tr><td><code>a = '4'</code></td><td>따옴표로 감싸면 글자. 글자끼리 <code>+</code> 하면 이어 붙음</td></tr>
+              <tr><td><code>a = 4</code><br><code>a = 6</code></td><td>같은 이름에 다시 넣으면 마지막 값만 남음</td></tr>
+              <tr><td><code>def hello (a, b):</code><br><code>return a + b</code></td><td>함수 만들기. <code>return</code> 뒤의 값이 함수의 결과</td></tr>
+              <tr><td><code>hello(1, 2)</code></td><td>함수 부르기. 괄호 안의 값이 순서대로 a, b에 들어감. 함수 이름은 주로 <code>hello</code>, <code>hi</code></td></tr>
+              <tr><td><code>len(a)</code></td><td>길이. 글자면 글자 수</td></tr>
+              <tr><td><code>a[0]</code></td><td>리스트의 첫 번째 값. 순서는 0부터</td></tr>
+              <tr><td><code>==</code> <code>!=</code></td><td>같은지 · 다른지 비교. 결과는 <code>True</code> 또는 <code>False</code></td></tr>
+              <tr><td><code>=</code> 와 <code>==</code></td><td><code>=</code>는 값 넣기, <code>==</code>는 같은지 비교</td></tr>
+              <tr><td><code>if</code> <code>elif</code> <code>else</code></td><td>조건에 맞는 줄만 실행</td></tr>
+            </tbody>
+          </table>
+          <p class="desc">마지막 부분: 함수 안에 조건이 있는 문제, 함수 결과를 다른 함수에 넣는 문제</p>
+        </div>
+
+        <div class="part" id="st-4">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag on">4 규칙</span></div>
+          <div class="sec-title">4. 규칙</div>
+          <table class="compare-table">
+            <thead><tr><th>상황</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>맞힘</td><td>코드 아래에 답이 적히고 다음 문제로 넘어감</td></tr>
+              <tr><td>틀림</td><td>'고른 답 → 정답' 표시 후 다음 문제로 넘어감. 게임은 계속됨</td></tr>
+              <tr><td>?!? 버튼</td><td>정답 버튼이 노랗게 표시됨</td></tr>
+            </tbody>
+          </table>
+          <p class="desc">문제 순서: 계산 → 변수 → 함수 → 길이 → 리스트 → 참 · 거짓 → 조건</p>
+          <div class="sub-title">막혔을 때</div>
+          <ul class="dots">
+            <li>?!? 버튼으로 정답 확인</li>
+            <li>화면을 위로 올려 지난 문제의 코드와 정답 비교</li>
+          </ul>
+        </div>
+
+      </div>
+
+
+      <!-- ════════════════════════════════ -->
+      <!--   3. Little Dot Adventure         -->
+      <!-- ════════════════════════════════ -->
+      <div class="game-panel ld" id="panel-ld" role="tabpanel">
+
+        <div class="game-banner ld">
+          <div class="banner-icon">🃏</div>
+          <div>
+            <div class="banner-title">Little Dot Adventure</div>
+            <div class="banner-desc">코드가 적힌 카드를 골라 흰 점을 주황 도착 칸까지 보내는 게임. 점은 카드의 코드대로 직접 이동</div>
+            <div class="banner-chips">
+              <span class="banner-chip">36단계 (0~35)</span>
+              <span class="banner-chip">키보드 전용</span>
+              <span class="banner-chip">파이썬 표기 없음</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="part" id="ld-1">
+          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
+          <div class="sec-title">1. 접속</div>
+          <a class="go-btn" href="https://little-dot.toxicode.fr/" target="_blank" rel="noopener">Little Dot Adventure 열기</a>
+          <span class="go-url">little-dot.toxicode.fr</span>
+          <ol class="steps">
+            <li>위 버튼으로 게임 열기</li>
+            <li>화면 가운데 ▶ 모양 그림을 눌러 0단계 시작</li>
+          </ol>
+          <p class="desc"><strong>화면</strong>: 왼쪽 카드, 오른쪽 칸 지도(흰 점이 현재 위치, 주황 칸이 도착), 왼쪽 아래 점 네 개 버튼(단계 목록)과 RESET(단계 다시 시작). 1단계에는 쓸 키가 분홍색으로 표시된 키보드 그림이 나옴</p>
+        </div>
+
+        <div class="part" id="ld-2">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
+          <div class="sec-title">2. 조작법</div>
+          <table class="compare-table">
+            <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
+            <tbody>
+              <tr><td>카드 넘겨 보기</td><td><span class="kbd">←</span> <span class="kbd">→</span></td><td class="no">안 됨</td></tr>
+              <tr><td>카드 고르기</td><td><span class="kbd">Enter</span> 또는 <span class="kbd">Space</span></td><td class="no">안 됨</td></tr>
+              <tr><td>점 이동</td><td><span class="kbd">←</span> <span class="kbd">↑</span> <span class="kbd">→</span> <span class="kbd">↓</span></td><td class="no">안 됨</td></tr>
+              <tr><td>단계 다시 시작</td><td><span class="kbd">R</span> 또는 RESET 클릭</td><td>RESET 터치</td></tr>
+              <tr><td>단계 목록</td><td>점 네 개 버튼 클릭</td><td>점 네 개 버튼 터치</td></tr>
+            </tbody>
+          </table>
+          <div class="warn"><strong>태블릿은 키보드 필요</strong> — 터치나 밀기로는 점과 카드 조작 불가. 블루투스 키보드 연결 필요</div>
+          <p class="desc">같은 방향키라도 카드 고를 때는 카드 넘기기, 점 이동할 때는 점 이동</p>
+        </div>
+
+        <div class="part" id="ld-3">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
+          <div class="sec-title">3. 자주 나오는 함수</div>
+          <table class="compare-table">
+            <thead><tr><th>화면 표기</th><th>뜻</th><th class="lv">처음 나오는 단계</th></tr></thead>
+            <tbody>
+              <tr><td><code>right()</code> <code>left()</code><br><code>up()</code> <code>down()</code></td><td>오른쪽 · 왼쪽 · 위 · 아래로 한 칸 이동</td><td class="lv">처음부터</td></tr>
+              <tr><td><code>repeat (3) { }</code></td><td><code>{ }</code> 안을 3번 반복. Compute It의 <code>for i in range(3) :</code>와 같은 뜻</td><td class="lv">7</td></tr>
+              <tr><td><code>while <span class="dotc lg"></span> { }</code></td><td>흰 점이 초록 칸 위에 있는 동안 반복</td><td class="lv">9</td></tr>
+              <tr><td><code>again()</code></td><td>바로 전에 이동한 방향으로 한 칸 더 이동</td><td class="lv">12</td></tr>
+              <tr><td><code>while <span class="dotc lr x"></span> { }</code></td><td>빨간 칸에 닿을 때까지 반복. 동그라미 위 ✕는 '아닐 때'</td><td class="lv">16</td></tr>
+              <tr><td><code>if <span class="dotc b"></span> { }</code></td><td>흰 점이 파란 칸 위에 있을 때만 실행</td><td class="lv">21</td></tr>
+            </tbody>
+          </table>
+          <ul class="dots">
+            <li>단계 번호: 게임 단계 목록의 번호(0부터)</li>
+            <li>색 조건은 색 동그라미로 표시. 흰 점이 현재 서 있는 칸의 색 기준</li>
+          </ul>
+        </div>
+
+        <div class="part" id="ld-4">
+          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag on">4 카드 덱 규칙</span></div>
+          <div class="sec-title">4. 카드 덱 규칙</div>
+          <ul class="dots">
+            <li><strong>0단계</strong>: 카드 없이 방향키로 흰 점을 주황 칸까지 이동</li>
+            <li><strong>1단계</strong>: 지도가 가려진 상태에서 길 그림 카드 4장 중 주황 칸에 닿는 카드 한 장 고르기. 틀린 카드를 고르면 단계 처음부터</li>
+            <li><strong>2단계부터</strong>: 아래 순서 반복</li>
+          </ul>
+
+          <div class="turn">
+            <div class="tb"><b>① 카드 고르기</b><span class="kbd">←</span> <span class="kbd">→</span>로 넘겨 보고 <span class="kbd">Enter</span>(또는 <span class="kbd">Space</span>)로 고르기</div>
+            <div class="ar">→</div>
+            <div class="tb"><b>② 점 이동</b>고른 카드의 코드대로 방향키로 이동</div>
+            <div class="ar">→</div>
+            <div class="outs">
+              <div class="out ok"><b>코드를 끝까지 맞게 따라감</b><br>그 자리가 새 출발점 → ①로</div>
+              <div class="out ok"><b>주황 칸에 닿음</b><br>그 순간 단계 성공</div>
+              <div class="out bad"><b>코드와 다르게 이동</b><br>카드가 덱으로 돌아오고, 점은 그 카드를 고르기 전 자리로 → ①로</div>
+            </div>
+          </div>
+
+          <table class="compare-table">
+            <thead><tr><th>규칙</th><th>내용</th></tr></thead>
+            <tbody>
+              <tr><td>카드는 한 번씩</td><td>고른 카드는 덱에서 빠짐</td></tr>
+              <tr><td>마지막 한 장</td><td>덱에 한 장만 남으면 자동으로 골라짐</td></tr>
+              <tr><td>틀렸을 때</td><td>단계 처음이 아니라 그 카드를 고르기 전 자리로 돌아감</td></tr>
+              <tr><td>카드를 다 썼는데 도착 못 함</td><td>실패. 잠시 뒤 단계 처음부터 다시 시작</td></tr>
+              <tr><td>벽에 부딪힘</td><td>점은 제자리, 체력 20 감소. 체력 100에서 시작해 5번 부딪히면 단계 처음부터</td></tr>
+              <tr><td>코드가 벽 쪽을 가리킬 때</td><td>그 방향키를 눌러 부딪히는 것까지가 코드대로 한 것</td></tr>
+              <tr><td>카드 순서</td><td>같은 카드라도 쓰는 자리(칸 색, 벽 위치)에 따라 이동이 달라짐. 어떤 카드를 먼저 쓸지 정하고 시작</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sub-title">막혔을 때</div>
+          <ul class="dots">
+            <li><span class="kbd">R</span> 키나 RESET 버튼으로 단계 다시 시작</li>
+            <li>카드를 하나씩 넘겨 보며 현재 자리에서 쓰면 점이 어디로 가는지 확인</li>
+            <li>점이 안 움직이면 지금이 카드 고르는 때인지 확인. 카드를 고르기 전에는 방향키가 카드를 넘김</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  var GAMES = ['ci', 'st', 'ld'];
+  function switchGame(id, keepScroll) {
+    document.querySelectorAll('.game-tab').forEach(function (t, i) {
+      var on = GAMES[i] === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.game-panel').forEach(function (p) {
+      p.classList.toggle('show', p.id === 'panel-' + id);
+    });
+    document.querySelectorAll('.nav-item.game-link').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.game === id);
+    });
+    if (!keepScroll) document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleSidebar() {
+    document.querySelector('.sidebar').classList.toggle('open');
+    document.getElementById('sidebarBackdrop').classList.toggle('show');
+  }
+  function closeSidebar() {
+    document.querySelector('.sidebar').classList.remove('open');
+    document.getElementById('sidebarBackdrop').classList.remove('show');
+  }
+
+  document.querySelectorAll('.sidebar a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.dataset.game) {
+        e.preventDefault();
+        switchGame(a.dataset.game, true);
+        var target = document.querySelector(a.getAttribute('href'));
+        requestAnimationFrame(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      }
+      if (window.innerWidth <= 1024) closeSidebar();
+    });
+  });
+</script>
+</body>
+</html>
