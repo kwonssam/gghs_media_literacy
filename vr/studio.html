@@ -415,6 +415,11 @@ function addImageFile(file){
   });
 }
 function is360(w,h){return Math.abs(w/h-2)<0.06;}
+function imageListText(){
+  var ns=Object.keys(images).sort();
+  if(!ns.length)return '[🖼 이미지 넣기로 그림을 먼저 넣으면 여기에 이름이 자동으로 들어가요]';
+  return ns.map(function(n){var r=images[n];return n+(is360(r.w,r.h)?' = 360 배경 그림':' = 사진 (벽·액자용)')+' ('+r.w+'×'+r.h+')';}).join(', ');
+}
 function renderImages(){
   var box=$('imgList'),rows=[];
   Object.keys(images).sort().forEach(function(n){rows.push(item(n,urls[n],images[n].w,images[n].h,false));});
@@ -425,12 +430,13 @@ function renderImages(){
     var snippet=r?'<a-sky src="'+n+'" rotation="0 -90 0"></a-sky>':'<a-image src="'+n+'" position="0 1.6 -3" width="'+(1.5*w/h).toFixed(2)+'" height="1.5"></a-image>';
     return '<div class="img-item"><img src="'+esc(src)+'" alt=""><div><div class="nm">'+esc(n)+'</div>'+
       '<div class="meta">'+(builtin?esc(label)+'<br>':'')+w+' × '+h+'<span class="tag360 '+(r?'y':'n')+'">'+(r?'2:1 · 360 배경 권장 비율':'2:1 아님 · 배경 적용 전 확인')+'</span></div></div>'+
-      '<div class="acts">'+(builtin?'':'<button class="tb ai" data-pano="'+esc(n)+'">🌐 360 배경으로 다듬기</button>')+'<button class="tb" data-copy="'+esc(n)+'">이름 복사</button><button class="tb" data-copy="'+esc(snippet)+'">'+(r?'360 배경 코드 복사':'사진 판 코드 복사')+'</button>'+
+      '<div class="acts">'+(!builtin&&r?'<button class="tb pri" data-sky="'+esc(n)+'">🌐 배경으로 쓰기</button>':'')+(builtin?'':'<button class="tb ai" data-pano="'+esc(n)+'">🌐 360 배경으로 다듬기</button>')+'<button class="tb" data-copy="'+esc(n)+'">이름 복사</button><button class="tb" data-copy="'+esc(snippet)+'">'+(r?'360 배경 코드 복사':'사진 판 코드 복사')+'</button>'+
       (builtin?'':'<button class="tb" data-del="'+esc(n)+'">지우기</button>')+'</div></div>';
   }
 }
 $('imgList').addEventListener('click',function(e){
   var c=e.target.closest('[data-copy]'),d=e.target.closest('[data-del]'),pn=e.target.closest('[data-pano]');
+  var sk=e.target.closest('[data-sky]');if(sk){applySky(sk.dataset.sky);var dc=$('drClose');if(dc)dc.click();toast('<b>'+esc(sk.dataset.sky)+'</b>을(를) 360 배경으로 바꿨어요');return;}
   if(pn){openPano(pn.dataset.pano);return;}
   if(c){copyText(c.dataset.copy).then(function(){toast('복사했어요: <code>'+esc(c.dataset.copy)+'</code>');});}
   if(d){var n=d.dataset.del;dbDel(n);if(urls[n])URL.revokeObjectURL(urls[n]);delete urls[n];delete images[n];renderImages();toast(esc(n)+' 이미지를 지웠어요');}
@@ -690,7 +696,7 @@ $('btnAI').addEventListener('click',function(e){
 document.addEventListener('click',function(){if(menu){menu.remove();menu=null;}});
 function fillPrompt(kind){
   var p=(window.VR_PROMPTS||{})[kind];if(!p)return '';
-  return p.text.replace('{FIXED}',window.VR_FIXED_CONDITIONS||'').replace('{CODE}',ed.value.trim()).replace('{ERRORS}',errorText()||'[오류 칸의 빨간 글을 붙여넣기]');
+  return p.text.replace('{IMAGES}',imageListText()).replace('{FIXED}',window.VR_FIXED_CONDITIONS||'').replace('{CODE}',ed.value.trim()).replace('{ERRORS}',errorText()||'[오류 칸의 빨간 글을 붙여넣기]');
 }
 function openPrompt(kind){
   var p=(window.VR_PROMPTS||{})[kind];if(!p)return;
