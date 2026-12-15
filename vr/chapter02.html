@@ -564,6 +564,28 @@ li.navpin a.cur .n{background:#f59e0b !important}
 .plan4 div{border:1.5px solid #fbcfe8;background:#fdf2f8;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6}
 .plan4 b{display:block;color:#be185d;font-size:15.5px}
 @media (max-width:900px){.plan4{grid-template-columns:repeat(2,1fr)}}
+/* 실습 단계 띠 (PART 안) */
+.labflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 16px;font-size:14.5px}
+.labflow span{background:#f1f5f9;color:#64748b;border-radius:8px;padding:5px 11px}
+.labflow span.done{background:#ecfdf5;color:#047857}
+.labflow span.now{background:#fff7ed;color:#c2410c;font-weight:700;outline:2px solid #fb923c}
+.labflow i{font-style:normal;color:#94a3b8}
+.labflow small{font-weight:700;margin-right:4px}
+.stepimg{display:block;max-width:420px;width:100%;border:1px solid #e2e8f0;border-radius:10px;margin:10px 0 4px}
+/* 그림 + 코드 → 스튜디오 흐름도 */
+.pipe{display:grid;grid-template-columns:1fr 30px 1fr 84px 1.25fr 56px .9fr;align-items:center;gap:6px 0;margin:16px 0;font-size:14.5px;line-height:1.5}
+.pipe .bx{border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#fff}
+.pipe .bx b{display:block;font-size:15px}
+.pipe .bx small{display:block;color:#64748b;font-size:13px}
+.pipe .ar{text-align:center;color:#94a3b8;font-weight:800;font-size:18px;line-height:1.2}
+.pipe .ar small{display:block;white-space:nowrap;color:#64748b}
+.pipe .img{border-color:#a855f7;background:#faf5ff}.pipe .img b{color:#7e22ce}
+.pipe .code{border-color:#3b82f6;background:#eff6ff}.pipe .code b{color:#1d4ed8}
+.pipe .studio{grid-column:5;grid-row:1 / span 2;border-color:#f97316;background:#fff7ed;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.pipe .studio b{color:#c2410c}
+.pipe .out{grid-column:7;grid-row:1 / span 2;border-color:#10b981;background:#ecfdf5}.pipe .out b{color:#047857}
+.pipe .ar.mid{grid-column:6;grid-row:1 / span 2}
+@media (max-width:900px){.pipe{grid-template-columns:1fr 22px 1fr;}.pipe>:nth-child(1),.pipe>:nth-child(2),.pipe>:nth-child(3){grid-row:1}.pipe>:nth-child(8),.pipe>:nth-child(9),.pipe>:nth-child(10){grid-row:2}.pipe .studio{grid-column:1 / span 3;grid-row:4}.pipe .ar.mid{grid-column:1 / span 3;grid-row:5}.pipe .out{grid-column:1 / span 3;grid-row:6}.pipe .ar.s4{display:none}.pipe .aw{display:inline-block;transform:rotate(90deg)}.pipe::after{content:'↓  🖼 이미지 넣기 · 코드 칸';grid-column:1 / span 3;grid-row:3;text-align:center;color:#64748b;font-weight:700;font-size:13px}}
 
 </style>
 
@@ -609,7 +631,7 @@ li.navpin a.cur .n{background:#f59e0b !important}
         <li>관람객 · 목적 · 경험 · VR인 까닭으로 공간 기획하기</li>
         <li>프롬프트 틀에 내 주제를 넣어 360 그림 만들기</li>
         <li>구조를 유지하고 한 가지만 바꾼 비교 그림 만들기</li>
-        <li>스튜디오에서 두 그림을 단추로 바꿔 보는 기능 만들기</li>
+        <li>「기능 더하기」 프롬프트로 두 그림을 바꿔 보는 단추 받기</li>
       </ul>
     </div>
     <div class="box">
@@ -713,7 +735,8 @@ li.navpin a.cur .n{background:#f59e0b !important}
     <ol class="steps">
       <li>Gemini에서 <b>새 채팅</b>을 열고 프롬프트 보내기 <span class="expect">가로로 긴 2:1 그림</span></li>
       <li>그림 오른쪽 위 ⬇로 내려받기</li>
-      <li>스튜디오에서 1차시 방법대로 넣고 둘러보기 → 정면 · 뒤 이음매 · 머리 위 · 발밑 점검</li>
+      <li>스튜디오에서 1차시 방법대로 코드 받아 실행: 🖼 이미지 넣기 → 🤖 AI 프롬프트 「처음 만들기」(내 공간 이름 · 관람객이 할 일) → Gemini 새 채팅 → 「코드 복사」 → 코드 칸 전체 선택 후 붙여넣기 → ▶ 실행</li>
+      <li>정면 · 뒤 이음매 · 머리 위 · 발밑 점검</li>
       <li>어색한 곳이 있으면 그 부분의 묘사 한 가지만 고쳐 다시 요청</li>
     </ol>
     <div class="note"><b>이 채팅은 그대로 두기</b>PART C의 비교 그림은 같은 채팅에서 요청해야 구조가 유지됨.</div>
@@ -745,26 +768,22 @@ li.navpin a.cur .n{background:#f59e0b !important}
 
 <!-- ═════════════ PART D · 비교 단추 만들기 (15분) ═════════════ -->
 <div class="part" data-part="D">
-  <p class="part-intro">「모델하우스 ② 확장」 코드를 내 그림으로 바꾸기. 단추를 누르면 같은 자리에서 배경만 바뀌는 기능.</p>
+  <p class="part-intro">PART B에서 실행한 내 공간에 「기능 더하기」로 비교 단추 하나 더하기. 단추를 누르면 같은 자리에서 배경만 바뀌는 기능.</p>
 
   <section class="sec" id="d-steps">
-    <h2 data-short="그림 넣기와 코드 고치기">🛠 그림 두 장 넣고 코드 세 곳 고치기</h2>
+    <h2 data-short="비교 단추 요청">🤖 「기능 더하기」로 비교 단추 받기</h2>
     <div class="gs-steps"><small>📈 이 수업의 흐름</small><span class="y">① 기획</span><span class="y">② 내 공간 그림</span><span class="y">③ 비교 그림</span><span class="y now">④ 스튜디오</span><span>⑤ 정리</span></div>
-    <a class="gostudio" href="studio.html?ex=mh2" target="_blank" rel="noopener">🛠 스튜디오에서 「모델하우스 ② 확장」 열기 <small>새 탭</small></a>
+    <a class="gostudio" href="studio.html?ex=mh2" target="_blank" rel="noopener">🛠 완성 모습 미리 보기: 「모델하우스 ② 확장」 <small>새 탭 · 낮 · 밤 · 모던 단추</small></a>
     <ol class="steps">
-      <li>▶ 실행 → 아래 단추(낮 · 밤 · 모던 스타일)를 눌러 예제 먼저 체험</li>
-      <li><b>🖼 이미지 넣기</b>로 <b>원래 그림 먼저</b>, 그다음 <b>비교 그림</b> 넣기 <span class="expect">이미지 목록에 <code>bg360.jpg</code>(원래), <code>bg360-2.jpg</code>(비교)</span></li>
-      <li>코드에서 이미지 두 줄 고치기
-        <div class="codeline">&lt;img id="living" src="<span class="x">living.jpg</span><span class="o">bg360.jpg</span>"&gt;
-&lt;img id="livingNight" src="<span class="x">living_night.jpg</span><span class="o">bg360-2.jpg</span>"&gt;</div></li>
-      <li>단추 글자 고치고, 쓰지 않는 세 번째 단추 지우기
-        <div class="codeline">onclick="changeRoom('living', this)"&gt;
-<span class="x">낮</span><span class="o">오늘</span>
-...
-onclick="changeRoom('livingNight', this)"&gt;
-<span class="x">밤</span><span class="o">2100년</span>
-<span class="c">&lt;!-- 'livingModern' 단추는 &lt;button부터 &lt;/button&gt;까지 통째로 지우기 --&gt;</span></div></li>
-      <li><code>&lt;title&gt;</code>과 안내 글 상자를 내 공간 이름으로 바꾸고 ▶ 실행 <span class="expect">단추 두 개, 누르면 같은 방향에서 배경만 바뀜</span></li>
+      <li>PART B에서 실행한 내 공간이 스튜디오에 있는지 확인 (없으면 <b>📂 HTML 열기</b>)</li>
+      <li><b>🖼 이미지 넣기</b>로 PART C의 비교 그림 넣기 <span class="expect">이미지 목록에 <code>bg360.jpg</code>(원래), <code>bg360-2.jpg</code>(비교)</span></li>
+      <li><b>🤖 AI 프롬프트 → 기능 더하기</b> <span class="expect">지금 내 코드 전체와 그림 이름 두 개가 자동으로 들어가 있음</span></li>
+      <li>[ ] 두 곳을 내 말로 바꾸고 📋 복사
+        <div class="prompt">- <span class="fill">화면 아래쪽에 낮, 밤 단추 두 개를 두고, 누르면 같은 자리에서 배경이 bg360.jpg(낮)와 bg360-2.jpg(밤)로 바뀌게. 지금 누른 단추는 색으로 표시</span>
+지금 있는 <span class="fill">360 배경의 처음 방향과 안내 글 상자</span>은 바꾸지 마.</div>
+        <span class="expect">단추 이름(낮 · 밤)은 내 비교에 맞게: 오늘 · 2100년, 개선 전 · 개선 후 등</span></li>
+      <li>Gemini <b>새 채팅</b>에 붙여넣고 보내기 → 코드 상자의 <b>「코드 복사」</b></li>
+      <li>스튜디오 코드 칸 전체 선택(Ctrl + A) → 붙여넣기 → <b>▶ 실행</b> <span class="expect">화면 아래 단추 두 개. 누르면 보던 방향 그대로 배경만 바뀜</span></li>
       <li>코드 맨 위 <code>&lt;!DOCTYPE html&gt;</code> 바로 아래에 기획 네 줄을 주석으로 적기
         <div class="codeline"><span class="c">&lt;!-- 기획
 관람객: 재판을 본 적 없는 중학생
@@ -789,6 +808,7 @@ VR인 까닭: 자리 사이의 거리와 배치를 한눈에 보기 --&gt;</span
       <tr><td>기획에서 먼저 정할 것은?</td><td>관람객 · 목적 · 경험 · VR인 까닭. 그림과 기능은 이 네 가지에 맞춰 고름</td></tr>
       <tr><td>내 공간 그림은 어떻게 부탁할까?</td><td>1차시와 같은 틀 + 서 있는 자리 + 방향별 묘사</td></tr>
       <tr><td>비교 그림이 비교가 되려면?</td><td>같은 채팅에서 "구조와 배치는 그대로, 한 가지만" 요청</td></tr>
+      <tr><td>비교 단추는 어떻게 받을까?</td><td>「기능 더하기」에 단추 이름 · 그림 이름 · 바꾸면 안 되는 것을 써서 Gemini에 요청</td></tr>
       <tr><td>오늘의 결과물</td><td>내 공간 그림 2장 + 비교 단추가 들어간 HTML 파일 (맨 위에 기획 주석)</td></tr>
     </table>
     </div>
