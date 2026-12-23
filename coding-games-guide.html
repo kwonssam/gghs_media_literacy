@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>코딩 게임 3종 안내 — Compute It · Silent Teacher · Little Dot Adventure</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ═══════════ 공통 디자인 (game/game2-guide.html과 동일) ═══════════ */
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -205,68 +205,208 @@
 .set-switch a:not(.on):hover{border-color:var(--text3);color:var(--text)}
 .set-switch a:not(.on)::after{content:"→";font-weight:400}
 @media (max-width:640px){.set-switch a{font-size:14px;padding:9px 8px}}
+
+/* ═══════════ 새 디자인 (각진 모서리 · 파랑 + 핑크) ═══════════ */
+:root{
+  --bg:#F8FAFD; --surface:#FFFFFF; --surface2:#F0F4F9; --surface3:#E9EEF6;
+  --border:#E1E3E1; --border2:#C4C7C5;
+  --text:#1F1F1F; --text2:#444746; --text3:#6B6E6C;
+  --primary:#0B57D0; --primary-bg:#D3E3FD; --primary-border:#A8C7FA;
+  --pink:#B8175A; --pink-bg:#FFD8E4; --pink-soft:#FFF0F5; --pink-border:#F4A6C3;
+  --orange:#0B57D0; --orange-bg:#F0F4F9; --orange-border:#D3E3FD;
+  --red:#B8175A; --red-bg:#FFF0F5; --red-border:#F4A6C3;
+  --teal:#0B57D0; --teal-bg:#D3E3FD; --teal-border:#A8C7FA;
+  --code-font:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  --top-h:60px; --nav-h:54px;
+}
+*, *::before, *::after{border-radius:0 !important}
+.mini i, .dotc, .pond .fd{border-radius:50% !important}
+html,body{overflow-x:clip !important;overflow-y:visible !important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+strong{color:var(--text)}
+
+/* 위쪽 메뉴 */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(248,250,253,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1120px;margin:0 auto;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px}
+.topbar-brand{font-size:18px;font-weight:500;color:var(--text2);white-space:nowrap}
+.topbar-brand b{font-weight:700;color:var(--text)}
+.topbar-switch{display:flex;border:1px solid var(--border2);background:var(--surface)}
+.topbar-switch a{padding:8px 18px;font-size:14.5px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;transition:background .15s}
+.topbar-switch a + a{border-left:1px solid var(--border2)}
+.topbar-switch a:not(.on):hover{background:var(--surface2)}
+.topbar-switch a.on{background:var(--primary-bg);color:#041E49;cursor:default}
+
+.wrapper{display:block}
+.main{max-width:1120px;margin:0 auto}
+.content{max-width:none;padding:24px 28px 120px}
+
+/* 첫 칸 */
+.hero{background:var(--surface);padding:48px 48px 44px;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:42px;line-height:1.25;font-weight:700;letter-spacing:-.025em;color:var(--text)}
+.hero p{font-size:18px;line-height:1.65;color:var(--text2);margin-top:14px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-btns a{padding:12px 22px;font-size:15px;font-weight:600;text-decoration:none;background:var(--surface3);color:var(--text);transition:background .15s}
+.hero-btns a:hover{background:var(--border)}
+.hero-btns a.fill{background:var(--primary);color:#fff}
+.hero-btns a.fill:hover{background:#0842A0}
+.hero-cards{display:grid;gap:12px}
+.hero-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:0;font-family:inherit;text-align:left;cursor:pointer;transition:filter .15s}
+.hero-card:hover{filter:brightness(.97)}
+.hero-card small{display:block;font-size:14px;font-weight:600;opacity:.8}
+.hero-card b{display:block;font-size:22px;font-weight:600;margin-top:2px;line-height:1.35}
+.hero-card .num{font-size:36px;font-weight:600;line-height:1}
+.hero-card .num em{font-style:normal;font-size:15px;font-weight:600;margin-left:3px;opacity:.75}
+.hero-card{background:var(--gc-bg);color:var(--gc-on)}
+
+/* 게임 탭 */
+.game-tabs{display:flex;gap:4px;margin:32px 0 0;border:0;border-bottom:1px solid var(--border2);background:none;overflow:visible;scroll-margin-top:calc(var(--top-h) + 8px)}
+.game-tab{flex:0 0 auto;display:block;padding:14px 20px 13px;background:none;color:var(--text2);font-size:16px;font-weight:600;text-align:left;position:relative;border:0}
+.game-tab:not(:last-child){border-right:0}
+.game-tab .tab-sub{display:inline;font-size:13.5px;font-weight:500;color:var(--text3);margin-left:8px}
+.game-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:transparent}
+.game-tab:not(.active):hover{background:var(--surface2);color:var(--text)}
+.game-tab.active{background:none;color:var(--gc)} .game-tab.active::after{background:var(--gc)}
+
+/* 구역 순서 칩 (탭 아래 고정) */
+.sec-nav{position:sticky;top:var(--top-h);z-index:20;display:flex;gap:8px;padding:14px 0;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.sec-nav::-webkit-scrollbar{display:none}
+.sec-nav a{flex:0 0 auto;padding:7px 14px;font-size:14px;font-weight:600;color:var(--text2);background:var(--surface);border:1px solid var(--border2);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.sec-nav a:hover{background:var(--surface2);color:var(--text)}
+.sec-nav a.on{background:var(--gc-bg);border-color:var(--gc-bg);color:var(--gc-on)}
+
+/* 게임 소개 칸 */
+.game-banner{background:var(--surface) !important;border:0 !important;padding:30px 40px;margin:0 0 16px;display:block}
+.banner-title{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--text) !important;margin-bottom:4px}
+.banner-desc{font-size:17px;color:var(--text2)}
+.banner-chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.banner-chip{font-size:13.5px;font-weight:600;padding:4px 12px;background:var(--gc-bg) !important;color:var(--gc-on) !important;border:0 !important}
+
+/* 구역 */
+.part{background:var(--surface);padding:36px 40px;margin:0 0 16px;scroll-margin-top:calc(var(--top-h) + var(--nav-h) + 12px)}
+.sec-title{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--text);margin:0 0 16px;padding:0;border:0}
+.sec-title .sec-no{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;font-size:14px;font-weight:700;background:var(--gc-bg);color:var(--gc-on)}
+.sec-title .sec-sub{font-size:16px;font-weight:500;color:var(--text3)}
+.sub-title{font-size:19px;font-weight:700;color:var(--text);margin:30px 0 10px}
+p.desc{font-size:17px;color:var(--text2);line-height:1.75}
+.go-btn{background:var(--gc) !important;padding:12px 22px;font-weight:600}
+.go-btn:hover{filter:brightness(.92)}
+.go-url{color:var(--text3)}
+
+/* 안내 상자 */
+.note{background:var(--surface2);border:0;border-left:3px solid var(--primary);padding:14px 18px;color:var(--text2)}
+.note strong{color:var(--text)}
+.warn{background:var(--pink-soft);border:0;border-left:3px solid var(--pink);padding:14px 18px;color:var(--text2)}
+
+/* 표 */
+.compare-table,.where-table,.rc-table{border:1px solid var(--border);background:var(--surface)}
+.compare-table th,.where-table th{background:var(--surface2);border-bottom:1px solid var(--border);font-weight:700;color:var(--text)}
+.compare-table td{border-bottom:1px solid var(--border);color:var(--text2)}
+.rc-table td:first-child{background:var(--surface2)}
+
+code{font-family:var(--code-font);font-size:.88em;background:var(--surface3);border:0;color:#0842A0;padding:2px 6px}
+.kbd{border:1px solid var(--border2);border-bottom-width:2px;background:#fff;font-family:var(--code-font)}
+
+/* 목록 */
+ul.dots > li::before{background:var(--text3);width:5px;height:5px}
+ol.steps > li::before{background:var(--gc) !important}
+
+/* 카드 */
+.fn-grid{gap:12px}
+.fn-card{background:var(--surface2) !important;border:0 !important;padding:20px 22px}
+.fn-name{font-family:var(--code-font);font-size:17px;font-weight:700;color:var(--text)}
+.fn-lv{color:var(--text3);font-weight:600}
+.fn-ex{background:var(--surface);border:0}
+.fn-ex .k{color:#7B1FA2} .fn-ex .f{color:#0B57D0} .fn-ex .n{color:#B8175A} .fn-ex .s{color:#146C2E}
+.turn .tb{background:var(--surface2);border:0}
+.turn .out{border:0}
+.turn .out.ok{background:var(--primary-bg)} .turn .out.bad{background:var(--pink-soft)}
+
+/* 반응형 */
+.menu-toggle,.sidebar,.sidebar-backdrop{display:none !important}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:36px 28px;gap:28px}
+  .hero h1{font-size:34px}
+  .part{padding:28px 24px}
+  .game-banner{padding:24px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .topbar-in{padding:0 14px;height:56px}
+  :root{--top-h:56px}
+  .topbar-brand{font-size:15px}
+  .topbar-brand span{display:none}
+  .topbar-switch a{padding:7px 10px;font-size:13px}
+  .content{padding:14px 12px 90px}
+  .hero{padding:28px 20px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  .hero-card{padding:16px 18px}
+  .hero-card b{font-size:19px}
+  .hero-card .num{font-size:28px}
+  .game-tabs{overflow-x:auto;scrollbar-width:none}
+  .game-tab{padding:12px 14px;font-size:15px}
+  .game-tab .tab-sub{display:none}
+  .part{padding:24px 18px}
+  .sec-title{font-size:21px}
+  .game-banner{padding:22px 18px}
+  .banner-title{font-size:23px}
+}
+
+/* 보강 요소 */
+.game-tab.active{background:none !important}
+.word{background:var(--pink-soft);border:0;color:var(--text2)}
+.word .eq{color:var(--pink)}
+.walk{border:0;background:var(--surface2)}
+.answer-line{border:0;background:var(--pink-bg);color:#3E0021}
+.vt td.v{color:var(--pink)}
+.formula .chip{border:0 !important}
+.formula .p .chip{background:var(--primary-bg);color:#0842A0}
+.formula .v .chip{background:var(--pink-bg);color:#8A1145}
+.formula .c .chip,.formula .s .chip{background:var(--surface3);color:var(--text2)}
+.words div{border:0;background:var(--surface2)}
+.flow3 .fb{border:0;background:var(--surface2)}
+.flow3 .fb b{color:var(--gc) !important}
+.big-idea div{border:0;background:var(--surface2)}
+.big-idea .no{background:var(--gc) !important}
+.mini{border:1px solid var(--border2);background:#fff}
+.read-list .bd,.bd-i{background:var(--pink)}
+.sol-row{border:1px solid var(--border);background:var(--surface)}
+.sol-row .lv{background:var(--gc) !important}
+.sol-btn{border:1px solid var(--border2);font-weight:600}
+.sol-btn:hover{background:var(--surface2)}
+.sol-btn.open{background:var(--pink-bg);border-color:var(--pink-bg);color:#3E0021}
+.read-fig img{border:1px solid var(--border)}
+.fn-where{color:var(--text3)}
+.walk ol.steps > li::before{background:var(--text2) !important}
+@media (max-width:640px){
+  .compare-table{display:table !important;overflow:visible !important;font-size:14.5px}
+  .compare-table th,.compare-table td{min-width:0 !important;padding:8px 7px !important;white-space:normal !important;overflow-wrap:anywhere}
+  .compare-table .kbd{min-width:1.6em;padding:0 4px}
+}
+:root{--ci:#0B57D0;--ci-bg:#D3E3FD;--ci-border:#A8C7FA;--st:#B8175A;--st-bg:#FFD8E4;--st-border:#F4A6C3;--ld:#6750A4;--ld-bg:#E8DEF8;--ld-border:#CFBCFF;}
+.ci{--gc:#0B57D0;--gc-bg:#D3E3FD;--gc-on:#041E49;--ci:#0B57D0;--ci-bg:#D3E3FD;--ci-border:#A8C7FA}
+.st{--gc:#B8175A;--gc-bg:#FFD8E4;--gc-on:#3E0021;--st:#B8175A;--st-bg:#FFD8E4;--st-border:#F4A6C3}
+.ld{--gc:#6750A4;--gc-bg:#E8DEF8;--gc-on:#21005D;--ld:#6750A4;--ld-bg:#E8DEF8;--ld-border:#CFBCFF}
+.pond .fd{display:inline-block;width:30px;height:30px}
 </style>
 </head>
 <body>
-<button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="메뉴 열기">☰</button>
-<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+<header class="topbar"><div class="topbar-in"><div class="topbar-brand"><b>GGHS</b> <span>미디어정보리터러시</span></div><nav class="topbar-switch" aria-label="게임 묶음"><a href="coding-games-guide.html" class="on" aria-current="page">코딩 게임 3종</a><a href="css-game-guide.html">CSS 게임 2종</a></nav></div></header>
 <div class="wrapper">
-
-  <nav class="sidebar" aria-label="이 페이지 목차">
-    <div class="sidebar-logo">
-      <div class="book-title">🍀 GGHS 실습 가이드</div>
-      <div class="book-sub">GGHS 미디어정보리터러시 · 활동 가이드</div>
-    </div>
-    <div class="nav-section-title">이 페이지</div>
-
-    <a href="#games" data-game="ci" class="nav-item game-link active">1 · Compute It</a>
-    <a href="#ci-1" data-game="ci" class="nav-item nav-sub">접속</a>
-    <a href="#ci-2" data-game="ci" class="nav-item nav-sub">조작법</a>
-    <a href="#ci-3" data-game="ci" class="nav-item nav-sub">자주 나오는 함수</a>
-    <a href="#ci-4" data-game="ci" class="nav-item nav-sub">규칙</a>
-
-    <a href="#games" data-game="st" class="nav-item game-link">2 · Silent Teacher</a>
-    <a href="#st-1" data-game="st" class="nav-item nav-sub">접속</a>
-    <a href="#st-2" data-game="st" class="nav-item nav-sub">조작법</a>
-    <a href="#st-3" data-game="st" class="nav-item nav-sub">자주 나오는 코드</a>
-    <a href="#st-4" data-game="st" class="nav-item nav-sub">규칙</a>
-
-    <a href="#games" data-game="ld" class="nav-item game-link">3 · Little Dot Adventure</a>
-    <a href="#ld-1" data-game="ld" class="nav-item nav-sub">접속</a>
-    <a href="#ld-2" data-game="ld" class="nav-item nav-sub">조작법</a>
-    <a href="#ld-3" data-game="ld" class="nav-item nav-sub">자주 나오는 함수</a>
-    <a href="#ld-4" data-game="ld" class="nav-item nav-sub">카드 덱 규칙</a>
-    <div class="nav-section-title" style="margin-top:18px">다른 게임 묶음</div>
-    <a href="css-game-guide.html" class="nav-item game-link">🎨 CSS 게임 2종</a>
-  </nav>
 
   <main class="main">
     <div class="content">
 
-      <nav class="set-switch" aria-label="게임 묶음"><a href="coding-games-guide.html" class="on" aria-current="page">🎮 코딩 게임 3종</a><a href="css-game-guide.html">🎨 CSS 게임 2종</a></nav>
-
-      <div class="header">
-        <div class="header-label">코딩 게임 안내</div>
-        <h1>코딩 게임 3종 — 하는 방법</h1>
-        <p>Compute It, Silent Teacher, Little Dot Adventure의 접속, 조작법, 자주 나오는 함수, 규칙 정리</p>
+      <div class="hero">
+        <div><h1>코드를 읽고<br>그대로 움직이는 게임</h1><p>Compute It, Silent Teacher, Little Dot Adventure의 접속, 조작법, 자주 나오는 함수, 규칙 정리</p><div class="hero-btns"><a class="fill" href="https://compute-it.toxicode.fr/?codeLang=python" target="_blank" rel="noopener">Compute It 열기</a><a href="https://silentteacher.toxicode.fr/hour_of_code.html?theme=basic_python" target="_blank" rel="noopener">Silent Teacher 열기</a><a href="https://little-dot.toxicode.fr/" target="_blank" rel="noopener">Little Dot Adventure 열기</a></div></div>
+        <div class="hero-cards"><button type="button" class="hero-card ci" onclick="switchGame('ci')"><span><small>코드대로 점 이동</small><b>Compute It</b></span><span class="num">60<em>단계</em></span></button><button type="button" class="hero-card st" onclick="switchGame('st')"><span><small>코드 결과값 고르기</small><b>Silent Teacher</b></span></button><button type="button" class="hero-card ld" onclick="switchGame('ld')"><span><small>카드 골라 점 이동</small><b>Little Dot Adventure</b></span><span class="num">36<em>단계</em></span></button></div>
       </div>
-
       <div class="game-tabs" id="games" role="tablist">
-        <button class="game-tab active ci" role="tab" aria-selected="true" onclick="switchGame('ci')">
-          <div class="tab-icon">💻</div>
-          <div>1 · Compute It</div>
-          <div class="tab-sub">코드대로 점 이동</div>
-        </button>
-        <button class="game-tab st" role="tab" aria-selected="false" onclick="switchGame('st')">
-          <div class="tab-icon">🤐</div>
-          <div>2 · Silent Teacher</div>
-          <div class="tab-sub">코드 결과값 고르기</div>
-        </button>
-        <button class="game-tab ld" role="tab" aria-selected="false" onclick="switchGame('ld')">
-          <div class="tab-icon">🃏</div>
-          <div>3 · Little Dot Adventure</div>
-          <div class="tab-sub">카드 골라 점 이동</div>
-        </button>
+        <button class="game-tab active ci" role="tab" aria-selected="true" onclick="switchGame('ci')">1 · Compute It<span class="tab-sub">코드대로 점 이동</span></button>
+        <button class="game-tab st" role="tab" aria-selected="false" onclick="switchGame('st')">2 · Silent Teacher<span class="tab-sub">코드 결과값 고르기</span></button>
+        <button class="game-tab ld" role="tab" aria-selected="false" onclick="switchGame('ld')">3 · Little Dot Adventure<span class="tab-sub">카드 골라 점 이동</span></button>
       </div>
 
 
@@ -276,7 +416,6 @@
       <div class="game-panel show ci" id="panel-ci" role="tabpanel">
 
         <div class="game-banner ci">
-          <div class="banner-icon">💻</div>
           <div>
             <div class="banner-title">Compute It</div>
             <div class="banner-desc">화면의 코드를 위에서부터 한 줄씩 읽고, 코드대로 흰 점을 직접 이동하는 게임</div>
@@ -288,9 +427,10 @@
           </div>
         </div>
 
+        <nav class="sec-nav" aria-label="안내 순서"><a href="#ci-1">접속</a><a href="#ci-2">조작법</a><a href="#ci-3">자주 나오는 함수</a><a href="#ci-4">규칙</a></nav>
+
         <div class="part" id="ci-1">
-          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">1. 접속</div>
+          <h2 class="sec-title"><span class="sec-no">1</span>접속</h2>
           <a class="go-btn" href="https://compute-it.toxicode.fr/?codeLang=python" target="_blank" rel="noopener">Compute It 파이썬판 열기</a>
           <span class="go-url">compute-it.toxicode.fr/?codeLang=python</span>
           <ol class="steps">
@@ -301,8 +441,7 @@
         </div>
 
         <div class="part" id="ci-2">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">2. 조작법</div>
+          <h2 class="sec-title"><span class="sec-no">2</span>조작법</h2>
           <table class="compare-table">
             <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
             <tbody>
@@ -321,8 +460,7 @@
         </div>
 
         <div class="part" id="ci-3">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">3. 자주 나오는 함수</div>
+          <h2 class="sec-title"><span class="sec-no">3</span>자주 나오는 함수</h2>
           <div class="fn-grid">
             <div class="fn-card">
               <div class="fn-head"><span class="fn-name">right() left() up() down()</span><span class="fn-lv">0~1단계</span></div>
@@ -381,8 +519,7 @@
         </div>
 
         <div class="part" id="ci-4">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag on">4 규칙</span></div>
-          <div class="sec-title">4. 규칙</div>
+          <h2 class="sec-title"><span class="sec-no">4</span>규칙</h2>
           <table class="compare-table">
             <thead><tr><th>상황</th><th>결과</th></tr></thead>
             <tbody>
@@ -408,7 +545,6 @@
       <div class="game-panel st" id="panel-st" role="tabpanel">
 
         <div class="game-banner st">
-          <div class="banner-icon">🤐</div>
           <div>
             <div class="banner-title">Silent Teacher</div>
             <div class="banner-desc">설명 없이 나오는 코드를 읽고 결과값을 골라 규칙을 알아내는 게임</div>
@@ -420,9 +556,10 @@
           </div>
         </div>
 
+        <nav class="sec-nav" aria-label="안내 순서"><a href="#st-1">접속</a><a href="#st-2">조작법</a><a href="#st-3">자주 나오는 코드</a><a href="#st-4">규칙</a></nav>
+
         <div class="part" id="st-1">
-          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">1. 접속</div>
+          <h2 class="sec-title"><span class="sec-no">1</span>접속</h2>
           <a class="go-btn" href="https://silentteacher.toxicode.fr/hour_of_code.html?theme=basic_python" target="_blank" rel="noopener">Silent Teacher 파이썬판 열기</a>
           <span class="go-url">silentteacher.toxicode.fr/hour_of_code.html?theme=basic_python</span>
           <ol class="steps">
@@ -433,8 +570,7 @@
         </div>
 
         <div class="part" id="st-2">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">2. 조작법</div>
+          <h2 class="sec-title"><span class="sec-no">2</span>조작법</h2>
           <table class="compare-table">
             <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
             <tbody>
@@ -447,8 +583,7 @@
         </div>
 
         <div class="part" id="st-3">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag">4 규칙</span></div>
-          <div class="sec-title">3. 자주 나오는 코드</div>
+          <h2 class="sec-title"><span class="sec-no">3</span>자주 나오는 코드</h2>
           <p class="desc">게임에 나오는 순서대로 정리</p>
           <div class="fn-grid">
             <div class="fn-card">
@@ -524,8 +659,7 @@ a + <span class="n">2</span></pre></div>
         </div>
 
         <div class="part" id="st-4">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 코드</span><span class="sep">›</span><span class="tag on">4 규칙</span></div>
-          <div class="sec-title">4. 규칙</div>
+          <h2 class="sec-title"><span class="sec-no">4</span>규칙</h2>
           <table class="compare-table">
             <thead><tr><th>상황</th><th>결과</th></tr></thead>
             <tbody>
@@ -551,7 +685,6 @@ a + <span class="n">2</span></pre></div>
       <div class="game-panel ld" id="panel-ld" role="tabpanel">
 
         <div class="game-banner ld">
-          <div class="banner-icon">🃏</div>
           <div>
             <div class="banner-title">Little Dot Adventure</div>
             <div class="banner-desc">코드가 적힌 카드를 골라 흰 점을 주황 도착 칸까지 보내는 게임. 점은 카드의 코드대로 직접 이동</div>
@@ -563,9 +696,10 @@ a + <span class="n">2</span></pre></div>
           </div>
         </div>
 
+        <nav class="sec-nav" aria-label="안내 순서"><a href="#ld-1">접속</a><a href="#ld-2">조작법</a><a href="#ld-3">자주 나오는 함수</a><a href="#ld-4">카드 덱 규칙</a></nav>
+
         <div class="part" id="ld-1">
-          <div class="stepbar"><small>지금 위치</small><span class="tag on">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
-          <div class="sec-title">1. 접속</div>
+          <h2 class="sec-title"><span class="sec-no">1</span>접속</h2>
           <a class="go-btn" href="https://little-dot.toxicode.fr/" target="_blank" rel="noopener">Little Dot Adventure 열기</a>
           <span class="go-url">little-dot.toxicode.fr</span>
           <ol class="steps">
@@ -576,8 +710,7 @@ a + <span class="n">2</span></pre></div>
         </div>
 
         <div class="part" id="ld-2">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag on">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
-          <div class="sec-title">2. 조작법</div>
+          <h2 class="sec-title"><span class="sec-no">2</span>조작법</h2>
           <table class="compare-table">
             <thead><tr><th>하는 일</th><th>노트북</th><th>태블릿</th></tr></thead>
             <tbody>
@@ -593,8 +726,7 @@ a + <span class="n">2</span></pre></div>
         </div>
 
         <div class="part" id="ld-3">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag on">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag">4 카드 덱 규칙</span></div>
-          <div class="sec-title">3. 자주 나오는 함수</div>
+          <h2 class="sec-title"><span class="sec-no">3</span>자주 나오는 함수</h2>
           <div class="fn-grid">
             <div class="fn-card">
               <div class="fn-head"><span class="fn-name">right() left() up() down()</span><span class="fn-lv">처음부터</span></div>
@@ -645,8 +777,7 @@ a + <span class="n">2</span></pre></div>
         </div>
 
         <div class="part" id="ld-4">
-          <div class="stepbar"><small>지금 위치</small><span class="tag">1 접속</span><span class="sep">›</span><span class="tag">2 조작법</span><span class="sep">›</span><span class="tag">3 자주 나오는 함수</span><span class="sep">›</span><span class="tag on">4 카드 덱 규칙</span></div>
-          <div class="sec-title">4. 카드 덱 규칙</div>
+          <h2 class="sec-title"><span class="sec-no">4</span>카드 덱 규칙</h2>
           <ul class="dots">
             <li><strong>0단계</strong>: 카드 없이 방향키로 흰 점을 주황 칸까지 이동</li>
             <li><strong>1단계</strong>: 지도가 가려진 상태에서 길 그림 카드 4장 중 주황 칸에 닿는 카드 한 장 고르기. 틀린 카드를 고르면 단계 처음부터</li>
@@ -703,32 +834,28 @@ a + <span class="n">2</span></pre></div>
     document.querySelectorAll('.game-panel').forEach(function (p) {
       p.classList.toggle('show', p.id === 'panel-' + id);
     });
-    document.querySelectorAll('.nav-item.game-link').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.game === id);
-    });
+    markSection();
     if (!keepScroll) document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function toggleSidebar() {
-    document.querySelector('.sidebar').classList.toggle('open');
-    document.getElementById('sidebarBackdrop').classList.toggle('show');
-  }
-  function closeSidebar() {
-    document.querySelector('.sidebar').classList.remove('open');
-    document.getElementById('sidebarBackdrop').classList.remove('show');
-  }
-
-  document.querySelectorAll('.sidebar a').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (a.dataset.game) {
-        e.preventDefault();
-        switchGame(a.dataset.game, true);
-        var target = document.querySelector(a.getAttribute('href'));
-        requestAnimationFrame(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      }
-      if (window.innerWidth <= 1024) closeSidebar();
+  /* 구역 칩: 지금 보고 있는 구역 표시 */
+  function markSection() {
+    var panel = document.querySelector('.game-panel.show'); if (!panel) return;
+    var nav = panel.querySelector('.sec-nav'); if (!nav) return;
+    var line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 60) + nav.offsetHeight + 24;
+    var cur = null;
+    panel.querySelectorAll('.part').forEach(function (p) { if (p.getBoundingClientRect().top <= line) cur = p.id; });
+    if (!cur) { var f = panel.querySelector('.part'); cur = f && f.id; }
+    nav.querySelectorAll('a').forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      a.classList.toggle('on', on);
     });
-  });
+  }
+  window.addEventListener('scroll', markSection, { passive: true });
+  window.addEventListener('resize', markSection);
+  document.addEventListener('DOMContentLoaded', markSection);
+  markSection();
 </script>
 </body>
 </html>
